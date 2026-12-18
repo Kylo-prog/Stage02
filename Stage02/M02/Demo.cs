@@ -4,22 +4,59 @@ public static class Demo
 {
     public static void Run()
     {
-        var acc = new BankAccount();
-        acc.Deposit(100);
-        Console.WriteLine(acc.Balance);
         try
         {
-            acc.Withdraw(-101);
+            var a = new Person("",0);
         }
-        catch(ArgumentException ex)
+        catch (ArgumentOutOfRangeException ex)
         {
-            Console.WriteLine($"Некорректная сумма: {ex.Message}");
+            Console.WriteLine(ex.Message);
         }
-        catch(InvalidOperationException ex)
+        catch (ArgumentException ex)
         {
-            Console.WriteLine($"Ошибка операции: {ex.Message}");
+            Console.WriteLine(ex.Message);
         }
-        Console.WriteLine(acc.Balance);
+
+        try
+        {
+            var a = new Person("alex", -99);
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+
+        try
+        {
+            var a = new Person("",-999);
+        }
+        catch (ArgumentOutOfRangeException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.WriteLine(ex.Message);
+        }
+    }
+}
+
+class Person
+{
+    public string Name { get; private set; }
+    public int Age { get; private set; }
+    public Person(string name, int age)
+    {
+        if (string.IsNullOrWhiteSpace(name))
+            throw new ArgumentException("Имя пустое или состоит из пробелов", nameof(name));
+        if (!(age >= 0 && age <= 150))
+            throw new ArgumentOutOfRangeException(nameof(age), "Такой возраст не существует");
+        Name = name;
+        Age = age;
     }
 }
 
