@@ -1,44 +1,59 @@
 ﻿namespace M01;
 
-static public class Demo
+public static class Demo
 {
     public static void Run()
     {
-        List<Book> books = new List<Book>();
-        var b1 = new Book("Thus Spoke Zarathustra", "Friedrich Nietzsche", 356);
-        books.Add(b1);
-        var b2 = new Book("aaa", "gff", 54);
-        books.Add(b2);
-        var b3 = new Book("bbb", "gggg", 118); 
-        books.Add(b3);
+        var k = new Student { Name = "Kiryl", Grades = { 7, 8, 9, 0 } };
+        k.ShowGrades();
+        k.AddGrade(10);
+        k.AddGrade(10);
+        k.ShowGrades();
+        Console.WriteLine(k.Average());
+    }
+}
 
-        foreach (Book b in books)
+class Student
+{
+    public string Name{ get; set; }
+    public List<int> Grades { get; } = [];
+    public void ShowGrades()
+    {
+        foreach(int g in Grades)
         {
-            b.Describe();
+            Console.WriteLine($"{g} ");
+        }
+    }
+    public void AddGrade(int grade)
+    {
+        Grades.Add(grade);
+    }
+    public double Average()
+    {
+        if(Grades.Count == 0)
+        {
+            return 0;
         }
 
-        Book thickest = books[0];
-        foreach (Book b in books)
+        double sum = 0;
+        foreach (int grade in Grades)
         {
-            if (b.Pages > thickest.Pages)
-            {
-                thickest = b;
-            }
+            sum += grade;
         }
 
-        Console.WriteLine("\nСамая толстая книга:");
-        thickest.Describe();
+        return sum/Grades.Count;
     }
 }
 
 class Book
 {
-    private string _title {  get; set; }
-    private string _author { get; set; }
-    public int Pages { get; private set; }
-    public Book(string title, string author, int pages) { _title = title; _author = author; Pages = pages; }
-    public void Describe() => Console.WriteLine($"{_title}, автор: {_author}, страниц: {Pages}");
-    public override string ToString() => $"{_title}, автор: {_author}, страниц: {Pages}";
+    public string Title {  get; }
+    public string Author { get; }
+    public int Pages { get; }
+    public Book(string title, string author, int pages) { Title = title; Author = author; Pages = pages; }
+    public Book(string title, string author) : this(title, author, 0) { }
+    public void Describe() => Console.WriteLine($"{Title}, автор: {Author}, страниц: {Pages}");
+    public override string ToString() => $"{Title}, автор: {Author}, страниц: {Pages}";
 }
 
 class Point
