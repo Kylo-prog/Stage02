@@ -4,44 +4,80 @@ public static class Demo
 {
     public static void Run()
     {
-        try
-        {
-            var a = new Person("",0);
-        }
-        catch (ArgumentOutOfRangeException ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine(ex.Message);
-        }
+        var s1 = new Student { Name = "Vitalik" };
+        var s2 = new Student { Name = "Kolya" };
 
         try
         {
-            var a = new Person("alex", -99);
+            var list = (List<int>)s1.Grades;
+            list.Add(-999);
         }
-        catch (ArgumentOutOfRangeException ex)
+        catch (InvalidCastException ex)
         {
-            Console.WriteLine(ex.Message);
-        }
-        catch (ArgumentException ex)
-        {
-            Console.WriteLine(ex.Message);
+            Console.WriteLine($"Прямой каст к List<int> заблокирован: {ex.Message}");
         }
 
+
+        TryAddGrade(s1, 10);
+        TryAddGrade(s1, 6);
+        TryAddGrade(s1, 0);
+        TryAddGrade(s2, 1);
+        TryAddGrade(s2, 11);
+
+        s1.ShowGrades();
+        s2.ShowGrades();
+
+        Console.WriteLine($"Средняя оценка {s1.Name}: {s1.Average()}");
+        Console.WriteLine($"Средняя оценка {s2.Name}: {s2.Average()}");
+    }
+    static void TryAddGrade(Student student, int grade)
+    {
         try
         {
-            var a = new Person("",-999);
+            student.AddGrade(grade);
         }
         catch (ArgumentOutOfRangeException ex)
         {
             Console.WriteLine(ex.Message);
         }
-        catch (ArgumentException ex)
+    }
+}
+
+
+class Student
+{
+    public string? Name { get; init; }
+    private readonly List<int> _grades = [];
+    public IReadOnlyList<int> Grades => _grades.AsReadOnly();
+    public void ShowGrades()
+    {
+        Console.Write($"Оценки {Name}: ");
+        foreach (int g in _grades)
         {
-            Console.WriteLine(ex.Message);
+            Console.Write($"{g} ");
         }
+        Console.WriteLine();
+    }
+    public void AddGrade(int grade)
+    {
+        if (grade < 1 || grade > 10)
+            throw new ArgumentOutOfRangeException(nameof(grade), "Оценка должна быть от 1 до 10");
+        _grades.Add(grade);
+    }
+    public double Average()
+    {
+        if (_grades.Count == 0)
+        {
+            return 0;
+        }
+
+        double sum = 0;
+        foreach (int grade in _grades)
+        {
+            sum += grade;
+        }
+
+        return sum / _grades.Count;
     }
 }
 
